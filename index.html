@@ -39,7 +39,10 @@ section:last-child p{margin:8px auto;line-height:1.4}
 section:last-child #status{color:#ffe4a4;letter-spacing:2px}
 #again{margin-top:6px;padding:12px 18px}
 @media(max-height:600px){section:last-child{background:#041328cc;border-radius:20px;padding:12px}}
+#music{position:fixed;z-index:5;top:8px;right:8px;margin:0;padding:0;width:44px;height:44px;background:#091831ed;color:#ffe6a6;font-size:19px}
 </style>
+<audio id="song" src="./tamborilero.mp3" loop preload="auto"></audio>
+<button id="music" aria-label="Reproducir música" title="Reproducir música">♫</button>
 <canvas></canvas>
 <main>
 <section><small>✦　24 de diciembre　✦</small><h1>Esta Navidad hay algo que quiero decirte…</h1><button onclick="show(1)">Descubrirlo　→</button></section>
@@ -64,6 +67,24 @@ section:last-child #status{color:#ffe4a4;letter-spacing:2px}
 </main>
 <script>
 const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),gift=$('#gift')
+const song=$('#song'),music=$('#music')
+let musicChosen=false
+song.volume=.25
+function musicLabel(label,icon){
+music.title=label
+music.setAttribute('aria-label',label)
+music.textContent=icon
+}
+function playSong(){song.play().catch(error=>musicLabel(error.name==='NotAllowedError'?'Reproducir música':'Reintentar música','♫'))}
+song.onplaying=()=>musicLabel('Pausar música','Ⅱ')
+song.onpause=()=>musicLabel('Reanudar música','♫')
+music.onclick=()=>{musicChosen=true;if(song.paused)playSong();else song.pause()}
+function startOnInteraction(event){
+if(!musicChosen && song.paused && event.target!==music)playSong()
+}
+document.addEventListener('click',startOnInteraction)
+document.addEventListener('keydown',startOnInteraction)
+playSong()
 let w,h,state=0,start=0,particles=[],seed=12
 function resize(){w=innerWidth;h=innerHeight;let d=Math.min(devicePixelRatio,2);c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0)}
 resize();onresize=resize
