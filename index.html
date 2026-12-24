@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Una Navidad contigo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#061127;color:#fff4da;text-align:center;font:17px Georgia,serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;min-height:100svh;display:grid;place-items:center;padding:24px;transition:background 1s}
+section{animation:appear 1.2s both;width:min(100%,440px)}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}}
+small,button,a{font:600 12px Arial;letter-spacing:2px;text-transform:uppercase}
+small{color:#ffda95}
+h1{font:italic clamp(38px,6vw,58px)/1.08 Georgia;margin:22px auto;text-shadow:0 3px 20px #00102a}
+button,a{display:inline-block;cursor:pointer;border:1px solid #ffdb93;border-radius:40px;background:#921d38;color:white;padding:16px 23px;margin-top:14px;text-decoration:none;box-shadow:0 5px 30px #230d2944}
+button:hover{background:#b42c47}
+#scene{position:absolute;inset:0;width:100%;pointer-events:none}
+#gift{pointer-events:auto;position:absolute;bottom:6%;left:50%;transform:translateX(-50%);background:none;border:0;box-shadow:none;padding:0;white-space:nowrap;text-shadow:0 1px 5px black}
+#box{display:block;margin:0 auto 14px;position:relative;width:94px;height:73px;background:linear-gradient(90deg,#a60f2b,#ed3850 40%,#ffc358 40%,#fff5ab 59%,#c71937 59%,#820628);box-shadow:0 0 35px #ffb23e99;transition:1s}
+#lid{position:absolute;left:-6px;top:-6px;width:106px;height:22px;background:linear-gradient(90deg,#c20f35,#f74554 41%,#ffbf51 41%,#fff3a2 58%,#de2340 58%,#a3072c);box-shadow:0 5px 5px #53081b55;transition:1s}
+#lid:before,#lid:after{content:'';position:absolute;bottom:95%;right:50%;width:29px;height:17px;border:6px solid #ffd679;border-radius:60% 60% 0 60%;transform:rotate(18deg)}
+#lid:after{left:50%;transform:scaleX(-1) rotate(18deg)}
+.open #lid{transform:translate(60px,-140px) rotate(40deg);opacity:0}
+.open #box{box-shadow:0 -50px 100px 60px #fff6bb}
+.paper{background:#fff7e6;color:#492c34;padding:30px clamp(20px,5vw,40px);border-radius:9px;outline:1px solid #bc955b;outline-offset:-10px;box-shadow:0 20px 80px #0006}
+.paper small,h2{color:#941f39}
+h2{font:italic 32px Georgia;margin:14px 0}
+p{line-height:1.55}
+.paper p{text-align:left}
+textarea{width:100%;font:17px/1.6 Georgia;padding:12px;color:inherit;background:#fffaf1;border:1px solid #cda975;border-radius:6px}
+.plain{display:block;margin:auto;background:none;color:inherit;box-shadow:none;border:0;font-size:11px;text-transform:none;letter-spacing:1px}
+.plain:hover{background:#cc994422}
+[hidden]{display:none!important}
+#status{font:14px Arial;text-align:center}
+main:has(#again):has(section:last-child:not([hidden])){align-items:start;padding-top:8svh}
+section:last-child h1{font-size:clamp(30px,min(9vw,7svh),54px);margin:12px auto}
+section:last-child p{margin:8px auto;line-height:1.4}
+section:last-child #status{color:#ffe4a4;letter-spacing:2px}
+#again{margin-top:6px;padding:12px 18px}
+@media(max-height:600px){section:last-child{background:#041328cc;border-radius:20px;padding:12px}}
+</style>
+<canvas></canvas>
+<main>
+<section><small>✦　24 de diciembre　✦</small><h1>Esta Navidad hay algo que quiero decirte…</h1><button onclick="show(1)">Descubrirlo　→</button></section>
+<section id="scene" hidden><button id="gift"><span id="box"><span id="lid"></span></span>Abre tu regalo</button></section>
+<section class="paper" hidden><small>✦　Solo para ti　✦</small>
+<p>Sé que las palabras ni los detalles alcanzan para reemplazar la compañía de tu familia. Solo espero que pases en paz y sin preocupaciones.</p>
+<p>La Navidad no debería ser, como lo conversamos, una época de comparaciones con el resto de personas ni mucho menos presiones. Simplemente debe ser una época para compartir con lo que se tiene.</p>
+<p>Para ti, de mí solo existirán palabras de apoyo y cariño, y esta fecha no será la excepción.</p>
+<p>Que este día descanses al máximo, pases junto a tu mami y tu perrito de una manera bonita y reconfortante. Nunca dejes de sonreír y de ser dulce.</p>
+<p>Que esta Navidad las fuerzas, dioses, estrella de Belén o simplemente las leyes de la física y química que gobiernan el universo sigan guiándote y llevándote por el buen camino.</p>
+<p>Tengo fe en que algún día pasaremos la Navidad juntos en algún país nórdico, tomando chocolate caliente frente a la chimenea y viendo caer la nieve por la ventana.</p>
+<p>Ese día me gustaría que empezáramos una tradición nuestra. Cada Navidad escogeríamos juntos un adorno para el árbol y le escribiríamos la fecha y un recuerdo bonito de ese año. Ya me imagino que, cuando nos toque colgar el primero otra vez, te voy a decir: «¿Te acuerdas de cuando te escribí que algún día estaríamos aquí?»</p>
+<p>Y por último, y no mucho menos importante, mi deseo contigo de esta Navidad es que mi regalo de la próxima Navidad seas tú con un pompo en la cabeza.</p>
+<h2>¡Feliz Navidad, futura esposa!</h2>
+<button onclick="show(3)">Ahora escríbeme algo bonito para mí</button></section>
+<section class="paper" hidden><small>♡　De vuelta　♡</small><h2>Te leo con ilusión</h2>
+<form autocomplete="off"><textarea autocomplete="off" required maxlength="1500" rows="6" aria-label="Tu respuesta" placeholder="Quería decirte que…"></textarea>
+<div style="font:13px Arial;margin-top:10px">Tu respuesta me llegará por correo a través de FormSubmit.</div>
+<button id="send">Enviar mi carta</button><p id="status" role="status"></p></form>
+<button class="plain" onclick="show(2)">Volver a la carta</button></section>
+<section hidden><small id="thanks" role="status"></small><h1>¡Feliz Navidad!</h1><p>Ojalá esta noche sonrías tanto como yo<br> mientras preparaba esto para ti.</p><button id="again" onclick="show(2)">Volver a leer</button></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),gift=$('#gift')
+let w,h,state=0,start=0,particles=[],seed=12
+function resize(){w=innerWidth;h=innerHeight;let d=Math.min(devicePixelRatio,2);c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0)}
+resize();onresize=resize
+function show(n){state=n;start=performance.now();document.querySelectorAll('section').forEach((s,i)=>s.hidden=i!==n);$('main').style.background=n===2||n===3?'#02102699':'transparent';scrollTo(0,0)}
+function burst(x,y,color){for(let i=0;i<85;i++){let a=i*2.4,v=Math.random()*5;particles.push({x,y,u:v*Math.cos(a),v:v*Math.sin(a),life:1,color})}}
+gift.onclick=()=>{gift.disabled=true;gift.className='open';burst(w/2,h*.78,'#ffe598');setTimeout(()=>show(2),1350)}
+function rand(){return (seed=seed*16807%2147483647)/2147483647}
+function dot(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function glow(x,y,r,col){let f=g.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,col);f.addColorStop(1,'transparent');dot(x,y,r,f)}
+let last=0
+function draw(t){
+let dt=Math.min(2,(t-last)/16.67);last=t;seed=42
+let sky=g.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#030920');sky.addColorStop(.73,'#21496a');sky.addColorStop(1,'#091831');g.fillStyle=sky;g.fillRect(0,0,w,h)
+for(let i=0;i<250;i++){let x=rand()*w,y=rand()*h*.82;dot(x,y,rand()*1.2,'#fff9');if(i%18===0)glow(x,y,10,'#ffe3ad88')}
+glow(w*.8,h*.14,95,'#ffe8b644');dot(w*.8,h*.14,21,'#fff1ca')
+for(let j=0;j<3;j++){
+g.fillStyle=['#28506a','#14324e','#091e39'][j]
+for(let x=-20;x<w+25;x+=9){let y=h*(.79+j*.065+.045*Math.sin(x/130+j)),s=rand()*95+25;g.fillRect(x,y,10,h);for(let k=0;k<4;k++){let b=s*(.08+k*.035);g.beginPath();g.moveTo(x,y-s+k*s*.18);g.lineTo(x-b,y-s*.5+k*s*.18);g.lineTo(x+b,y-s*.5+k*s*.18);g.fill()}}
+}
+const finale=state===4
+if(finale){
+const bulbs=Math.max(10,Math.ceil(w/35))
+g.beginPath()
+for(let i=0;i<=bulbs;i++){
+let x=w*i/bulbs,y=4+Math.min(28,h*.032)*Math.abs(Math.sin(3*Math.PI*i/bulbs))
+g.lineTo(x,y)
+}
+g.lineWidth=3;g.strokeStyle='#285348';g.stroke()
+for(let i=0;i<=bulbs;i++){
+let x=w*i/bulbs,y=11+Math.min(28,h*.032)*Math.abs(Math.sin(3*Math.PI*i/bulbs))
+let color=['#ffb64a','#ff4157','#ffcf69','#44ca92'][i%4]
+glow(x,y,19+6*Math.sin(t/700+i),color);dot(x,y,4,color);dot(x-1,y-1,1.6,'#fff9da')
+}
+}
+if(state===1||finale){
+let size=finale?Math.min(h*.41,w*.94):Math.min(h*.66,w*1.13),top=(finale?h*.96:h*.79)-size
+g.save();g.translate(w/2,top);g.scale(size/500,size/500)
+glow(0,270,340,'#ffd78955')
+for(let i=0;i<2600;i++){let y=rand()*460,x=(rand()-.5)*(y*.72+12);g.strokeStyle=['#053431','#08604c','#0b433a','#16735a','#40907a'][i%5];g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.sign(x)*rand()*23,y+rand()*32);g.stroke()}
+for(let i=0;i<235;i++){let y=rand()*434+40,x=(rand()-.5)*y*.73;if(i%6===0){dot(x,y,8,'#ad1231');dot(x-2,y-3,2,'#ffb191')}else if(t-start>y*3){glow(x,y,15+6*Math.sin(t/400+i),'#ffae31');dot(x,y,2.6,'#fffacf')}}
+glow(0,0,85+16*Math.sin(t/650),'#ffc74e');g.fillStyle='#fff1a4';g.font='68px Georgia';g.textAlign='center';g.fillText('★',0,22)
+if(finale){
+for(const [x,y,s,color] of [[-192,419,83,'#aa1838'],[-126,445,65,'#cb8438'],[94,403,94,'#8c1530'],[64,452,54,'#157063']]){
+g.fillStyle=color;g.fillRect(x,y,s,s*.78)
+g.fillStyle='#ffda89';g.fillRect(x+s*.42,y,s*.16,s*.78);g.fillRect(x-2,y,s+4,6)
+g.strokeStyle='#ffda89';g.lineWidth=4
+for(const side of [-1,1]){g.beginPath();g.ellipse(x+s*(.5+.13*side),y-7,s*.15,7,-side*.45,0,7);g.stroke()}
+}
+}
+g.restore()
+}
+for(let i=0;i<145;i++){let r=rand()*2+.4;dot(rand()*w+15*Math.sin(t/1600+i),(rand()*h+t*r*.021)%h,r,'#fff9')}
+particles=particles.filter(p=>{p.x+=p.u*dt;p.y+=p.v*dt;p.v+=.037*dt;g.globalAlpha=p.life;dot(p.x,p.y,1.7,p.color);g.globalAlpha=1;return (p.life-=.014*dt)>0})
+requestAnimationFrame(draw)}
+requestAnimationFrame(draw)
+const address='kecabo1994@gmail.com',send=$('#send'),msg=$('#status')
+const field=$('textarea')
+$('form').onsubmit=async e=>{
+e.preventDefault()
+if(send.disabled)return
+const mensaje=field.value
+if(!mensaje.trim()){msg.textContent='Escribe algo antes de enviar.';return}
+send.disabled=true;field.readOnly=true;msg.textContent='Enviando…'
+const thanks=$('#thanks'),again=$('#again')
+thanks.hidden=true
+msg.textContent='Enviando…'
+thanks.after(msg)
+again.hidden=true
+show(4)
+try{
+const asunto='Respuesta de Navidad · '+new Date().toISOString()
+const r=await fetch('https://formsubmit.co/ajax/'+address,{method:'POST',keepalive:true,cache:'no-store',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({mensaje,_subject:asunto})})
+const data=await r.json()
+if(/activat|confirm your email/i.test(data.message)){
+msg.textContent='El formulario está pendiente de activación. Tu mensaje sigue aquí.'
+return
+}
+if(!r.ok||String(data.success)!=='true')throw Error()
+msg.textContent='Carta enviada';field.value=''
+}catch(error){
+msg.textContent='No pude confirmar el envío. Tu carta podría haber llegado. Tu texto sigue aquí.'
+}finally{
+send.disabled=false;field.readOnly=false;again.hidden=false
+if(field.value){send.after(msg);show(3)}
+}
+}
+</script>
+</html>
